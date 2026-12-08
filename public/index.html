@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .status {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-radius: 4px;
+        }
+
+        .status-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .status-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .checklist {
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .checklist li {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+            padding-left: 20px;
+            position: relative;
+            list-style: none;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .footer {
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .api-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .api-info code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Monaco", "Courier New", monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medicora</h1>
+        <p class="subtitle">Production Foundation</p>
+
+        <div class="status">
+            <div class="status-title">Setup Status</div>
+            <div class="status-text">
+                The foundation is deployed and APIs are configured. Complete the setup checklist to enable the application.
+            </div>
+        </div>
+
+        <div class="checklist">
+            <ul>
+                <li>Supabase project created and schema applied</li>
+                <li>Environment variables configured in Netlify</li>
+                <li>API endpoints verified (<code>/.netlify/functions/public-config</code>, <code>/api/kora</code>)</li>
+                <li>Database role-based access policies enabled</li>
+            </ul>
+        </div>
+
+        <div class="api-info">
+            <strong>API Endpoints:</strong><br>
+            • <code>GET /.netlify/functions/public-config</code> — Configuration status<br>
+            • <code>POST /api/kora</code> — AI endpoint (authenticated)
+        </div>
+
+        <div class="footer">
+            <p>⚠️ This is a production foundation for the Medicora prototype. It is not yet approved for real clinical or patient use. See README.md for security and compliance checklist.</p>
+        </div>
+    </div>
+</body>
+</html>
